@@ -3,6 +3,11 @@
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/), phiên bản theo [Semantic Versioning](https://semver.org/lang/vi/):
 `MAJOR.MINOR.PATCH`. Tăng MAJOR khi thay đổi lớn hoặc không tương thích dữ liệu, MINOR khi thêm tính năng, PATCH khi sửa lỗi.
 
+## [2.1.0] — 2026-12-19
+
+### Thêm
+- **Xoá tài khoản dễ thấy hơn**: nút đỏ "Xoá tài khoản…" ở cuối khung chỉnh sửa tài khoản, và mục "Xoá tài khoản…" khi bấm chuột phải vào tài khoản trong danh sách (vẫn hỏi xác nhận; xoá luôn mật khẩu trong Keychain, thư trên máy chủ không bị ảnh hưởng).
+
 ## [2.0.0] — 2026-10-10
 
 Bản tổng rà soát: 9 reviewer chạy song song, mỗi phát hiện được 2 agent phản biện độc lập; các lỗi dưới đây đều được xác nhận trên code thật.

@@ -117,6 +117,9 @@ private struct AccountsSettingsView: View {
                             }
                         }
                         .tag(account.id)
+                        .contextMenu {
+                            Button("Xoá tài khoản…", role: .destructive) { remove(account.id) }
+                        }
                     }
                     .onMove { store.move(from: $0, to: $1) }
                     if let newAccount {
@@ -165,7 +168,7 @@ private struct AccountsSettingsView: View {
                     }
                     .id(draft.id)
                 } else if let id = selection, let account = store.accounts.first(where: { $0.id == id }) {
-                    AccountEditor(account: account, isNew: false) { _ in }
+                    AccountEditor(account: account, isNew: false, onSaved: { _ in }, onDelete: { remove(account.id) })
                         .id(account.id)
                 } else {
                     VStack(spacing: 10) {
@@ -220,6 +223,7 @@ private struct AccountEditor: View {
     let original: MailAccount
     let isNew: Bool
     let onSaved: (MailAccount) -> Void
+    var onDelete: (() -> Void)? = nil
 
     @State private var draft: MailAccount
     @State private var password = ""
@@ -232,10 +236,11 @@ private struct AccountEditor: View {
         case failure(String)
     }
 
-    init(account: MailAccount, isNew: Bool, onSaved: @escaping (MailAccount) -> Void) {
+    init(account: MailAccount, isNew: Bool, onSaved: @escaping (MailAccount) -> Void, onDelete: (() -> Void)? = nil) {
         original = account
         self.isNew = isNew
         self.onSaved = onSaved
+        self.onDelete = onDelete
         _draft = State(initialValue: account)
     }
 
@@ -310,6 +315,18 @@ private struct AccountEditor: View {
                     Button(isNew ? "Thêm tài khoản" : "Lưu") { save() }
                         .keyboardShortcut(.defaultAction)
                         .disabled(!canSave || !isDirty)
+                }
+            }
+
+            if !isNew, let onDelete {
+                Section {
+                    HStack {
+                        Text("Xoá tài khoản khỏi MailBar (kèm mật khẩu trong Keychain). Thư trên máy chủ không bị ảnh hưởng.")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                        Spacer()
+                        Button("Xoá tài khoản…", role: .destructive) { onDelete() }
+                    }
                 }
             }
         }

@@ -266,7 +266,7 @@ Mọi thao tác nhận `MailMessage` hoặc `MessageKey`. `perform` **gom theo t
 - `SettingsWindowController`: tự tạo `NSWindow` + `NSHostingController`, **không** dùng scene `Settings` hay `Window` của SwiftUI (xem mục 6). `show(tab:)` mở thẳng một tab (`.accounts`, `.general`, `.about`) qua `Navigation` (ObservableObject).
   - Khi mở: chuyển sang `.regular` (hiện trên Dock), gọi `ensureEditMenu()` để ⌘C/⌘V/⌘A hoạt động.
   - Khi đóng: chuyển lại `.accessory`.
-- `AccountsSettingsView`: danh sách tài khoản bên trái (nút + có menu chọn nhà cung cấp, nút − xoá có hỏi xác nhận) và `AccountEditor` bên phải. Tài khoản mới là bản nháp (`newAccount`) cho tới khi bấm "Thêm tài khoản".
+- `AccountsSettingsView`: danh sách tài khoản bên trái (nút + có menu chọn nhà cung cấp, nút − xoá có hỏi xác nhận; cũng xoá được bằng chuột phải vào tài khoản hoặc nút đỏ "Xoá tài khoản…" cuối `AccountEditor` qua closure `onDelete`) và `AccountEditor` bên phải. Tài khoản mới là bản nháp (`newAccount`) cho tới khi bấm "Thêm tài khoản".
 - `AccountEditor`: form nhập liệu. "Kiểm tra kết nối" gọi `IMAPService.fetchUnread(limit: 1)`. "Lưu" thực hiện: ghi Keychain, `store.upsert`, `checker.reset`.
 - `GeneralSettingsView`: tần suất kiểm tra, hiện số trên icon, tự đánh dấu đã đọc, thông báo, âm thanh, thông báo thử, tự khởi động (`SMAppService.mainApp`).
 
